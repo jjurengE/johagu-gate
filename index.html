@@ -75,14 +75,17 @@ img{display:block}
 .muted{color:#5c75a6}
 
 /* 방송 상태 */
-.st{display:grid;grid-template-columns:1fr;gap:calc(14 * var(--u));align-items:stretch;min-height:calc(112 * var(--u))}
+.st{display:grid;grid-template-columns:minmax(0,1fr);gap:calc(14 * var(--u));align-items:stretch;min-height:calc(112 * var(--u))}
+.st > div{min-width:0}
+#status{min-width:0;overflow:hidden}
 .st-k{font-size:calc(12 * var(--u));color:#4f74b3;display:flex;gap:calc(6 * var(--u));align-items:center}
 .st-big{font-size:calc(22 * var(--u));font-weight:700;margin:0 0 calc(4 * var(--u));display:flex;align-items:center;gap:calc(8 * var(--u))}
 .st-big .chip{font-size:calc(11 * var(--u));font-weight:400}
 .st-sub .nt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;background:#fff7d1;padding:0 calc(4 * var(--u))}
 .st-sub .t2{margin-bottom:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .st-sub a:hover{text-decoration:underline}
-.st-sub .lastl{display:block}
+.st-sub .lastl{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st-sub .lastl b{color:#33456e}
 .st-big .dot{display:inline-block;width:calc(12 * var(--u));height:calc(12 * var(--u));background:#e8314a;margin-right:calc(8 * var(--u));vertical-align:calc(3 * var(--u));animation:pulse 1s steps(1) infinite}
 @keyframes pulse{50%{opacity:0}}
 .st-sub{font-size:calc(13 * var(--u));line-height:1.5}
@@ -119,6 +122,10 @@ img{display:block}
 .upw .up{margin-top:0}
 .st0{display:grid;grid-template-columns:1fr calc(206 * var(--u));gap:calc(14 * var(--u));align-items:center}
 .st0 > *{min-width:0}
+.str0{display:flex;flex-direction:column;gap:calc(6 * var(--u))}
+#tnote a{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:calc(11.5 * var(--u));line-height:1.4;background:#fff7d1;border:calc(2 * var(--u)) dashed #d0a300;padding:calc(3 * var(--u)) calc(6 * var(--u))}
+#tnote a:hover{text-decoration:underline}
+#tnote b{color:#9a6a00}
 .upl{display:flex;flex-direction:column;gap:calc(6 * var(--u))}
 .upl .k{font-size:calc(11 * var(--u));color:#4f74b3}
 .upi{display:grid;grid-template-columns:calc(44 * var(--u)) 1fr;gap:calc(7 * var(--u));align-items:center;background:#eef6ff;border:calc(2 * var(--u)) solid #295dbe;padding:calc(4 * var(--u)) calc(6 * var(--u)) calc(4 * var(--u)) calc(4 * var(--u))}
@@ -127,11 +134,11 @@ img{display:block}
 .upi p{font-size:calc(12 * var(--u));line-height:1.35;word-break:keep-all;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .upi .chip{font-size:calc(10 * var(--u));padding:calc(1 * var(--u)) calc(3 * var(--u));margin-left:calc(3 * var(--u))}
 /* 카운트다운: 상단 '일정표' 아이콘 그림 그대로 */
-.cdA{display:grid;grid-template-columns:calc(80 * var(--u)) 1fr;gap:calc(10 * var(--u));align-items:center;background:#eef6ff;border:calc(2 * var(--u)) solid #295dbe;padding:calc(8 * var(--u)) calc(10 * var(--u)) calc(8 * var(--u)) calc(8 * var(--u))}
-.cdA .cal{position:relative;width:calc(80 * var(--u));height:calc(80 * var(--u));background:url(assets/cal.png) 0 0/100% 100% no-repeat}
+.cdA{display:grid;grid-template-columns:calc(62 * var(--u)) 1fr;gap:calc(10 * var(--u));align-items:center;background:#eef6ff;border:calc(2 * var(--u)) solid #295dbe;padding:calc(5 * var(--u)) calc(10 * var(--u)) calc(5 * var(--u)) calc(6 * var(--u))}
+.cdA .cal{position:relative;width:calc(62 * var(--u));height:calc(62 * var(--u));background:url(assets/cal.png) 0 0/100% 100% no-repeat}
 .cdA .pg{position:absolute;left:15.9%;top:34.1%;width:54%;height:38.9%;display:grid;place-items:center}
-.cdA .pg b{font-size:calc(27 * var(--u));line-height:1;color:#16233f}
-.cdA .pg b.s{font-size:calc(14 * var(--u));color:#e8314a}
+.cdA .pg b{font-size:calc(22 * var(--u));line-height:1;color:#16233f}
+.cdA .pg b.s{font-size:calc(12 * var(--u));color:#e8314a}
 .cdA .tx{font-size:calc(12 * var(--u));line-height:1.55;color:#33456e}
 .cdA .tx strong{display:block;font-size:calc(17 * var(--u));color:#16233f}
 .cdA .tx .chip{margin-top:calc(3 * var(--u))}
@@ -216,7 +223,7 @@ img{display:block}
         <div class="bar"><img class="l" src="assets/bar-l.png" alt=""><div class="tt"><span id="slide-title">방송 상태</span> <small id="slide-sub"></small><span class="timer" title="다음 화면까지"><i id="timer"></i></span></div><div class="r"><img src="assets/bar-r.png" alt=""></div></div>
         <div class="pane">
           <div class="viewport"><div class="track" id="track">
-            <div class="slide" data-title="방송 상태" data-tab="방송"><div class="st0"><div id="status"></div><div id="cd"></div></div><div id="memo"></div><div id="upnext"></div></div>
+            <div class="slide" data-title="방송 상태" data-tab="방송"><div class="st0"><div id="status"></div><div class="str0"><div id="cd"></div><div id="tnote"></div></div></div><div id="memo"></div><div id="upnext"></div></div>
             <div class="slide" data-title="이번 주 일정" data-tab="일정"><div id="sched"></div></div>
             <div class="slide" data-title="추천영상" data-tab="영상"><div class="yt" id="yt"></div></div>
             <div class="slide" data-title="카페 소식" data-tab="소식"><div class="two"><div><div class="colh">하구 글</div><ul class="list" id="news"></ul></div><div><div class="colh">팬아트</div><div class="fan" id="fanart"></div></div></div></div>
@@ -310,14 +317,16 @@ function renderStatus(g, now) {
   $('onair').href = 'https://chzzk.naver.com/live/' + CHZZK;
   const today = kDate(now);
   const tn = (g.notices || []).find((n) => kDate(n.at) === today);
-  // 오늘 공지가 있으면 '지난 방송' 줄 자리에 (최대 2줄) -> 높이가 늘지 않음
-  const noticeLine = tn ? `<a class="nt" href="${art(tn.id)}" target="_top" title="${esc(tn.title)}">오늘의 공지 · ${esc(tn.title)}</a>` : '';
-  const last = L.closedAt ? `<span class="muted lastl">지난 방송 · ${esc(L.title)} (${md(L.openedAt)} ${dur((L.closedAt - L.openedAt) / 1000)})</span>` : '';
-  const third = noticeLine || last;
+  $('tnote').innerHTML = tn ? `<a href="${art(tn.id)}" target="_top" title="${esc(tn.title)}"><b>오늘의 공지</b> · ${esc(tn.title)}</a>` : '';
+  // 지난 방송: 마지막 다시보기 (제목 · 날짜 · 방송한 시간)
+  const v = (g.vods || [])[0];
+  const lastInner = v ? `지난 방송 <b>${dur(v.duration)}</b> · ${md(v.publishedAt - v.duration * 1000)} · ${esc(v.title)}`
+    : L.closedAt && !L.on ? `지난 방송 <b>${dur((L.closedAt - L.openedAt) / 1000)}</b> · ${md(L.openedAt)} · ${esc(L.title)}` : '';
+  const last = lastInner ? (v ? `<a class="muted lastl" href="https://chzzk.naver.com/video/${v.no}" target="_blank" rel="noopener">${lastInner}</a>` : `<span class="muted lastl">${lastInner}</span>`) : '';
   if (L.on) {
     $('status').innerHTML = `<div class="st"><div>
       <div class="st-big"><span class="chip red">LIVE</span><span><span class="dot"></span>지금 방송 중!</span></div>
-      <div class="st-sub"><a class="t2" href="https://chzzk.naver.com/live/${CHZZK}" target="_blank" rel="noopener"><b>${esc(L.title)}</b></a><span class="muted">${esc(L.category || '')} · ${hm(L.openedAt)} 시작 · ${dur((now - L.openedAt) / 1000)}째</span>${noticeLine}</div>
+      <div class="st-sub"><a class="t2" href="https://chzzk.naver.com/live/${CHZZK}" target="_blank" rel="noopener"><b>${esc(L.title)}</b></a><span class="muted lastl">${esc(L.category || '')} · ${hm(L.openedAt)} 시작 · ${dur((now - L.openedAt) / 1000)}째 방송 중</span>${last}</div>
       </div></div>`;
     renderCD(g, now, { live: true });
     return;
@@ -330,13 +339,13 @@ function renderStatus(g, now) {
     const dd = Math.round((Date.parse(n.date + 'T00:00:00Z') - Date.parse(today + 'T00:00:00Z')) / 864e5);
     $('status').innerHTML = `<div class="st"><div>
       <div class="st-big"><span class="chip b">OFF AIR</span><span>${big}</span></div>
-      <div class="st-sub">다음 방송 <b>${md(n.at)} ${esc(n.timeText)}</b><br><b>${esc(n.title)}</b> ${n.tags.map((t) => `<span class="chip">${t}</span>`).join(' ')}${third}</div>
+      <div class="st-sub">다음 방송 <b>${md(n.at)} ${esc(n.timeText)}</b><br><b>${esc(n.title)}</b> ${n.tags.map((t) => `<span class="chip">${t}</span>`).join(' ')}${last}</div>
       </div></div>`;
     renderCD(g, now, { n, last: L.closedAt, isToday, diff, dd });
   } else {
     $('status').innerHTML = `<div class="st"><div>
       <div class="st-big"><span class="chip b">OFF AIR</span><span>다음 일정 기다리는 중</span></div>
-      <div class="st-sub"><a href="${SCHED_BOARD}" target="_top"><u>일정표 게시판 바로가기</u></a>${third}</div>
+      <div class="st-sub"><a href="${SCHED_BOARD}" target="_top"><u>일정표 게시판 바로가기</u></a>${last}</div>
       </div></div>`;
     renderCD(g, now, {});
   }
