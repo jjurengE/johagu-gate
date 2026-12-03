@@ -357,7 +357,7 @@ function renderCD(g, now, o) {
   const left = n && o.isToday ? (o.diff > 0 ? `${Math.floor(o.diff / 60)}시간 ${o.diff % 60}분 전` : '곧 시작') : n ? `D-${o.dd}` : '';
   if (CDS === 'A') {
     const big = `<div class="pg">${o.live ? '<b class="s">LIVE</b>' : !n ? '<b>?</b>' : o.isToday ? '<b class="s">오늘</b>' : `<b>${p[2]}</b>`}</div>`;
-    const tx = o.live ? '<strong>방송 중!</strong>치지직 LIVE' : !n ? '<strong>미정</strong>일정표를 기다리는 중' : `<strong>${o.isToday ? '오늘' : `${p[1]}.${p[2]} (${n.dow})`}</strong>${esc(n.timeText)}<br><span class="chip">${left}</span>`;
+    const tx = o.live ? '<strong>방송 중!</strong>치지직 LIVE' : !n ? '<strong>미정</strong>일정표를 기다리는 중' : `<strong>${o.isToday ? '오늘' : `${p[1]}.${p[2]} (${n.dow})`}</strong><span class="chip">${left}</span>`;
     el.innerHTML = `<div class="cdA"><div class="cal">${big}</div><div class="tx">${tx}</div></div>`;
   } else if (CDS === 'C') {
     const msg = o.live ? '지금 <b>방송 중!</b><br>얼른 와~' : !n ? '다음 일정<br>기다리는 중...' : o.isToday ? `오늘 <b>${esc(n.timeText)}</b>에 만나!` : `<b>${DOWF[n.dow]}</b>에 만나!<br><span class="chip">${left}</span>`;
