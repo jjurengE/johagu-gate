@@ -20,8 +20,10 @@ img{display:block}
 .strip{display:flex}
 .strip > *{flex:0 0 auto}
 .strip img{width:100%}
-.strip a{transition:transform .12s steps(2)}
-.strip a:hover{transform:translateY(calc(-3 * var(--u)))}
+/* 아이콘 버튼: 칸(배경·글자, strip-bg)은 제자리, 버튼 그림(strip-btn, 투명 PNG)만 떠오름 */
+.strip a{background-size:100% auto}
+.strip a img{transition:transform .12s steps(3)}
+.strip a:hover img{transform:translateY(calc(-3 * var(--u)))}
 
 /* 히어로: 원본 그림 그대로 + ON AIR 간판만 실제 상태 반영 */
 .hero{position:relative}
@@ -291,7 +293,7 @@ function parseHour(str) {
   let h = '';
   for (let n = 2; n <= 12; n++) {
     const w = (W[n] / 834 * 100).toFixed(4) + '%';
-    if (n in ICON) { const [href, label, target] = LINKS[ICON[n]]; h += `<a style="width:${w}" href="${href}" target="${target}" rel="noopener" title="${label}"><img src="assets/strip-${n}.png" alt="${label}"></a>`; }
+    if (n in ICON) { const [href, label, target] = LINKS[ICON[n]]; h += `<a style="width:${w};background-image:url(assets/strip-bg-${n}.png)" href="${href}" target="${target}" rel="noopener" title="${label}"><img src="assets/strip-btn-${n}.png" alt="${label}"></a>`; }
     else h += `<span style="width:${w}"><img src="assets/strip-${n}.png" alt=""></span>`;
   }
   $('strip').innerHTML = h;
