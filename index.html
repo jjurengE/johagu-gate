@@ -240,6 +240,7 @@ img{display:block}
   <button data-mode="real" class="on">실제 데이터 (스냅샷)</button>
   <button data-mode="live">방송 중일 때</button>
   <button data-mode="today">방송 있는 날 (켜지기 전)</button>
+  <button data-mode="off">방송 없는 날 (휴방)</button>
   <button data-mode="nosched">일정표 아직 안 올라옴</button>
   <b style="margin-top:8px">카운트다운 시안</b>
   <button data-cd="A" class="on">A 캘린더</button>
@@ -460,6 +461,7 @@ function render() {
   let g = G, now = NOW();
   if (MODE === 'live') g = { ...G, live: { ...G.live, on: true, openedAt: now - 83 * 6e4, title: '마크 하코런 켠왕 (진짜 진짜 진짜)', category: 'Minecraft' } };
   if (MODE === 'today') now = Date.parse('2026-12-04T14:20:00+09:00');
+  if (MODE === 'off') { const t = kDate(now); const off = (s) => s && { ...s, days: s.days.map((d) => (d.date === t ? { ...d, off: true, title: '휴방', tags: [] } : d)) }; g = { ...G, live: { ...G.live, on: false }, schedule: { ...G.schedule, current: off(G.schedule?.current), upcoming: off(G.schedule?.upcoming) } }; }
   if (MODE === 'nosched') { now = Date.parse('2026-12-07T13:00:00+09:00'); g = { ...G, schedule: { current: null, upcoming: null, latest: G.schedule.latest } }; }
   renderStatus(g, now); renderSchedule(g, now); renderUpnext(g, now); renderNews(g, now);
   SUBS[0] = g.live?.on ? 'LIVE' : ''; $('slide-sub').textContent = SUBS[cur] || '';
