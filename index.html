@@ -382,8 +382,11 @@ function renderStatus(g, now) {
 }
 
 function renderUpnext(g, now) {
-  const today = kDate(now); const list = [];
-  for (const s of [g.schedule?.current, g.schedule?.upcoming].filter(Boolean)) for (const d of s.days) if (d.date > today && !d.off) list.push(d);
+  // 방송 중(또는 방금 꺼짐)이면 그 방송을 시작한 날 기준: 자정을 넘겨도 다음 날 방송이 목록에서 안 빠지게
+  const L = g.live || {};
+  const base = L.on ? kDate(liveStart(g) || now) : justOff(g, now) && L.openedAt ? kDate(L.openedAt) : kDate(now);
+  const list = [];
+  for (const s of [g.schedule?.current, g.schedule?.upcoming].filter(Boolean)) for (const d of s.days) if (d.date > base && !d.off) list.push(d);
   const p = (d) => { const [, m, dd] = d.split('-'); return `${+m}.${+dd}`; };
   $('upnext').innerHTML = list.length ? `<div class="upw"><div class="k">다가<br>오는<br>방송</div><div class="up">${list.slice(0, 3).map((d) => `<div class="c" title="${esc(d.title)}"><b>${p(d.date)} (${d.dow}) ${d.tags.map((t) => `<span class="chip">${t}</span>`).join(' ')}</b><p>${esc(d.title)}</p></div>`).join('')}</div></div>` : '';
 }
