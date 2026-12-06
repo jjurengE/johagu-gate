@@ -48,6 +48,7 @@ img{display:block}
 /* 슬라이드 */
 .slider .pane{height:calc(320 * var(--u));padding:0;overflow:hidden;display:flex;flex-direction:column}
 .bar .tt .timer{margin-left:auto;flex:0 0 calc(96 * var(--u));height:calc(13 * var(--u));border:calc(2 * var(--u)) solid #4a78c0;background:#f9dcc4;position:relative;overflow:hidden}
+.timer.paused i{opacity:.45}
 .timer i{position:absolute;inset:0 auto 0 0;width:0;background:repeating-linear-gradient(90deg,#6c9ee6 0 calc(9 * var(--u)),#cfe3fb calc(9 * var(--u)) calc(11 * var(--u)))}
 .viewport{flex:1;overflow:hidden;position:relative}
 .track{display:flex;height:100%;transition:transform .42s steps(7)}
@@ -455,7 +456,7 @@ function renderYoutube(g) {
 function renderNews(g, now) {
   const CH = { '공지사항': ['red', '공지'], '방송 일정표': ['pk', '일정표'], '일기장': ['b', '일기장'] };
   $('news').innerHTML = (g.hagu || []).slice(0, 8).map((x) => `<li><span class="chip ${(CH[x.menu] || ['b'])[0]}">${esc((CH[x.menu] || [, x.menu])[1])}</span><a class="tt" href="${art(x.id)}" target="_top">${esc(x.title)}</a>${x.comments ? `<span class="cc">[${x.comments}]</span>` : ''}</li>`).join('');
-  const fa = (g.fanart || []).slice(0, 7).map((f) => `<a href="${art(f.id)}" target="_top" title="${esc(f.title)} · ${esc(f.writer)}">${img(f.img.split('?')[0] + '?type=w300', f.title)}</a>`);
+  const fa = (g.fanart || []).slice(0, 11).map((f) => `<a href="${art(f.id)}" target="_top" title="${esc(f.title)} · ${esc(f.writer)}">${img(f.img.split('?')[0] + '?type=w300', f.title)}</a>`);
   fa.push(`<a class="more" href="https://cafe.naver.com/f-e/cafes/${CAFE_ID}/menus/10" target="_top">팬아트<br>더보기</a>`);
   $('fanart').innerHTML = fa.join('');
 }
@@ -481,9 +482,22 @@ function go(i) {
   $('slide-title').textContent = SLIDES[cur].dataset.title;
   $('slide-sub').textContent = SUBS[cur] || '';
 }
-for (const el of [$('wbody'), document.querySelector('.wtitle')]) { el.addEventListener('mouseenter', () => (hover = true)); el.addEventListener('mouseleave', () => (hover = false)); }
+// 마우스(PC)를 올렸을 때만 멈춤. 휴대폰 탭은 멈추지 않음.
+// 대문 밖(카페 페이지)으로 빠르게 빠져나가 '나감' 신호를 놓쳐도 풀리도록 여러 겹으로 해제.
+let hoverMove = 0;
+for (const el of [document.querySelector('.slider')]) { // 안쪽 작은 창(바뀌는 화면)에서만 멈춤
+  el.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { hover = true; hoverMove = performance.now(); } });
+  el.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') hover = false; });
+  el.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') { hover = true; hoverMove = performance.now(); } });
+}
+document.documentElement.addEventListener('mouseleave', () => (hover = false));
+document.addEventListener('mouseout', (e) => { if (!e.relatedTarget) hover = false; });
+window.addEventListener('blur', () => (hover = false));
 (function tick(t) {
-  const dt = t - last; last = t;
+  let dt = Math.max(0, t - last); last = t;
+  if (dt > 3000) dt = 0; // 대문이 화면 밖에 있다가 돌아온 경우 한꺼번에 건너뛰지 않게
+  if (hover && performance.now() - hoverMove > 30000) hover = false; // 마우스가 30초 안 움직이면 다시 넘김
+  document.querySelector('.timer').classList.toggle('paused', hover || hold);
   if (!hover && !hold && !document.hidden) elapsed += dt;
   if (elapsed >= DUR) go(cur + 1);
   $('timer').style.width = Math.min(100, Math.floor((elapsed / DUR) * 20) * 5) + '%';
