@@ -150,22 +150,11 @@ a.cdA.go:active{transform:translate(calc(3 * var(--u)),calc(3 * var(--u)));box-s
 .cdA .tx{font-size:calc(12 * var(--u));line-height:1.55;color:#33456e;word-break:keep-all}
 .cdA .tx strong{display:block;font-size:calc(15 * var(--u));color:#16233f}
 .cdA .tx .chip{margin-top:calc(3 * var(--u))}
-/* 시안 B: Donating 게이지 */
-.cdB{background:#fff;border:calc(2 * var(--u)) solid #4a78c0;box-shadow:calc(3 * var(--u)) calc(3 * var(--u)) 0 #aad5ec;padding:calc(9 * var(--u)) calc(10 * var(--u))}
-.cdB .row{display:flex;justify-content:space-between;align-items:baseline;font-size:calc(13 * var(--u));font-weight:700;color:#111}
-.cdB .row b{font-size:calc(17 * var(--u))}
-.cdB .gb{height:calc(16 * var(--u));margin:calc(6 * var(--u)) 0;border:calc(2 * var(--u)) solid #4a78c0;background:#f9dcc4;position:relative;overflow:hidden}
-.cdB .gb i{position:absolute;inset:calc(2 * var(--u)) auto calc(2 * var(--u)) calc(2 * var(--u));background:repeating-linear-gradient(90deg,#6c9ee6 0 calc(9 * var(--u)),transparent calc(9 * var(--u)) calc(12 * var(--u)))}
-.cdB.live .gb i{animation:pulse 1s steps(1) infinite}
-.cdB .sm{font-size:calc(11 * var(--u));color:#4f74b3}
+
 /* 시안 C: 조랭이 말풍선 */
-.cdC{display:grid;grid-template-columns:calc(66 * var(--u)) 1fr;gap:calc(4 * var(--u));align-items:center}
-.cdC img{width:100%;height:auto}
-.cdC .bb{position:relative;background:#fff;border:calc(3 * var(--u)) solid #295dbe;box-shadow:calc(3 * var(--u)) calc(3 * var(--u)) 0 #aad5ec;padding:calc(7 * var(--u)) calc(9 * var(--u));font-size:calc(13 * var(--u));line-height:1.45}
-.cdC .bb:before{content:"";position:absolute;left:calc(-11 * var(--u));top:42%;border:calc(5 * var(--u)) solid transparent;border-right:calc(8 * var(--u)) solid #295dbe}
-.cdC .bb b{color:#e8314a}
 .memo{margin-top:calc(8 * var(--u));font-size:calc(12 * var(--u));line-height:1.5;color:#33456e;background:#eef6ff;border-left:calc(4 * var(--u)) solid #4581bf;padding:calc(5 * var(--u)) calc(8 * var(--u));word-break:keep-all;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .memo b{color:#295dbe}
+.foot .fbtn{display:flex;gap:calc(6 * var(--u));flex:0 0 auto}
 .foot{display:flex;justify-content:space-between;align-items:center;margin-top:calc(8 * var(--u));font-size:calc(11 * var(--u))}
 .wait{font-size:calc(12 * var(--u));background:#fff7d1;border:calc(2 * var(--u)) dashed #d0a300;padding:calc(5 * var(--u)) calc(8 * var(--u));margin-bottom:calc(6 * var(--u))}
 
@@ -197,6 +186,23 @@ a.cdA.go:active{transform:translate(calc(3 * var(--u)),calc(3 * var(--u)));box-s
 .list .tt{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .list a.tt:hover{color:#295dbe;text-decoration:underline}
 .list .cc{color:#e8314a;font-size:calc(11 * var(--u))}
+/* 굿즈 */
+.gd{display:grid;grid-template-columns:calc(232 * var(--u)) 1fr;gap:calc(16 * var(--u));height:100%;align-items:start}
+.gd .poster{display:block;aspect-ratio:1;border:calc(3 * var(--u)) solid #16233f;box-shadow:calc(4 * var(--u)) calc(4 * var(--u)) 0 #4581bf;overflow:hidden;background:#16233f}
+.gd .poster img{width:100%;height:100%;object-fit:cover;transition:transform .2s steps(3)}
+.gd .poster:hover img{transform:scale(1.04)}
+.gd .info{display:flex;flex-direction:column;gap:calc(9 * var(--u));min-width:0;padding-top:calc(2 * var(--u))}
+.gd .gt{font-size:calc(17 * var(--u));font-weight:700;line-height:1.35;color:#0f1a30;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.gd .per{display:grid;grid-template-columns:calc(56 * var(--u)) 1fr;gap:calc(10 * var(--u));align-items:center;background:#eef6ff;border:calc(2 * var(--u)) solid #295dbe;padding:calc(5 * var(--u)) calc(10 * var(--u)) calc(5 * var(--u)) calc(6 * var(--u))}
+.gd .per .cal{position:relative;width:calc(56 * var(--u));height:calc(56 * var(--u));background:url(assets/cal.png) 0 0/100% 100% no-repeat}
+.gd .per .pg{position:absolute;left:15.9%;top:34.1%;width:54%;height:38.9%;display:grid;place-items:center}
+.gd .per .pg b{font-size:calc(13 * var(--u));line-height:1;color:#e8314a}
+.gd .per .tx{font-size:calc(12 * var(--u));line-height:1.55;color:#33456e}
+.gd .per .tx strong{display:block;font-size:calc(15 * var(--u));color:#16233f}
+.gd .perk{font-size:calc(12 * var(--u));line-height:1.5;background:#fff7d1;border:calc(2 * var(--u)) dashed #d0a300;padding:calc(4 * var(--u)) calc(8 * var(--u))}
+.gd .perk b{color:#9a6a00;margin-right:calc(4 * var(--u))}
+.gd .note{font-size:calc(11.5 * var(--u));line-height:1.5;color:#5c75a6}
+.gd .btns{margin-top:calc(2 * var(--u))}
 .fan{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(7 * var(--u))}
 .fan .more{display:grid;place-items:center;font-size:calc(11 * var(--u));color:#295dbe;background:#eef6ff;text-align:center;line-height:1.4}
 .fan a{display:block;aspect-ratio:1;border:calc(2 * var(--u)) solid #16233f;box-shadow:calc(3 * var(--u)) calc(3 * var(--u)) 0 #4581bf;overflow:hidden;background:#cfe9fc;position:relative}
@@ -204,9 +210,13 @@ a.cdA.go:active{transform:translate(calc(3 * var(--u)),calc(3 * var(--u)));box-s
 .fan a:hover img{transform:scale(1.08)}
 
 #demo{position:fixed;right:12px;bottom:12px;z-index:99;background:#fff;border:3px solid #295dbe;box-shadow:4px 4px 0 #4581bf;padding:10px 12px;font:12px/1.4 'Galmuri11',monospace;display:none}
+#demo{max-height:calc(100vh - 24px);overflow:auto;width:230px}
 #demo b{display:block;margin-bottom:6px;color:#295dbe}
+#demo i{display:block;font-style:normal;margin:8px 0 2px;color:#5c75a6;font-size:11px}
+#demo small{display:block;color:#8aa1c9;font-size:10px;margin-top:6px;line-height:1.4}
 #demo button{display:block;width:100%;text-align:left;padding:4px 6px;border:2px solid #cfe0f5;margin-top:4px;background:#f3f8ff}
 #demo button.on{background:#f4b6be;border-color:#295dbe}
+.lastl.shk{color:#b5501f !important;text-decoration:underline}
 </style>
 </head>
 <body>
@@ -235,6 +245,7 @@ a.cdA.go:active{transform:translate(calc(3 * var(--u)),calc(3 * var(--u)));box-s
             <div class="slide" data-title="이번 주 일정" data-tab="일정"><div id="sched"></div></div>
             <div class="slide" data-title="추천영상" data-tab="영상"><div class="yt" id="yt"></div></div>
             <div class="slide" data-title="카페 소식" data-tab="소식"><div class="two"><div><div class="colh">하구 글</div><ul class="list" id="news"></ul></div><div><div class="colh">팬아트</div><div class="fan" id="fanart"></div></div></div></div>
+            <div class="slide" data-title="굿즈" data-tab="굿즈" data-off="1"><div class="gd" id="goods"></div></div>
           </div></div>
         </div>
       </section>
@@ -244,17 +255,7 @@ a.cdA.go:active{transform:translate(calc(3 * var(--u)),calc(3 * var(--u)));box-s
   <img class="full" src="assets/bottom.png" alt="">
 </div>
 
-<div id="demo"><b>시안 미리보기</b>
-  <button data-mode="real" class="on">실제 데이터 (스냅샷)</button>
-  <button data-mode="live">방송 중일 때</button>
-  <button data-mode="today">방송 있는 날 (켜지기 전)</button>
-  <button data-mode="off">방송 없는 날 (휴방)</button>
-  <button data-mode="nosched">일정표 아직 안 올라옴</button>
-  <b style="margin-top:8px">카운트다운 시안</b>
-  <button data-cd="A" class="on">A 캘린더</button>
-  <button data-cd="B">B 게이지</button>
-  <button data-cd="C">C 조랭이</button>
-</div>
+<div id="demo"><b>상황 시험</b><div id="demo-list"></div></div>
 
 <script src="sample-data.js"></script>
 <script>
@@ -322,9 +323,27 @@ const justOff = (g, now) => !g.live?.on && g.live?.closedAt && now - g.live.clos
 const doneToday = (g, now) => { const L = g.live || {}; const today = kDate(now); return !L.on && ((L.openedAt && L.closedAt && kDate(L.openedAt) === today) || !!(g.streamLog || {})[today]); };
 function nextStream(g, now) {
   const today = kDate(now); const done = doneToday(g, now);
-  const tn = (g.notices || []).find((n) => kDate(n.at) === today && /\d\s*시/.test(n.title));
-  for (const s of [g.schedule?.current, g.schedule?.upcoming].filter(Boolean)) for (const d of s.days) {
-    if (d.off || (d.date === today && done)) continue;
+  // 오늘 하구가 공지사항·일기장에 쓴 방송 시간 (서버가 읽어 줌). 없으면 예전처럼 공지 제목에서 찾음
+  const tc = g.todayCall && kDate(g.todayCall.postedAt) === today ? g.todayCall : null;
+  const tn = !g.todayCall ? (g.notices || []).find((n) => kDate(n.at) === today && /\d\s*시/.test(n.title)) : null;
+  const where = tc ? (tc.board === '일기장' ? '일기장' : '공지') : '공지';
+  const days = [];
+  for (const s of [g.schedule?.current, g.schedule?.upcoming].filter(Boolean)) for (const d of s.days) days.push({ d, s });
+  // 일정표엔 휴방/없는 날인데 오늘 시간을 올렸으면 (게릴라) 오늘 칸을 만들어 넣음
+  if (tc && (tc.kind === 'time' || tc.kind === 'soon') && !days.some((x) => x.d.date === today && !x.d.off)) {
+    const dow = '일월화수목금토'[new Date(Date.parse(today + 'T00:00:00Z')).getUTCDay()];
+    days.unshift({ d: { date: today, dow, title: '방송', off: false, tags: [] }, s: {} });
+  }
+  for (const { d, s } of days) {
+    if (d.date === today && done) continue;
+    if (d.date === today && tc) {
+      if (tc.kind === 'off') continue;
+      if (d.off) continue;
+      if (tc.kind === 'shaky') { const t0 = tc.prevAt || Date.parse(`${d.date}T00:00:00+09:00`) + ((parseHour(d.time) || parseHour(s.defaultTime) || { h: 17, m: 0 }).h * 60 + (parseHour(d.time) || parseHour(s.defaultTime) || { h: 17, m: 0 }).m) * 6e4; return { ...d, at: t0, shaky: true, timeText: '시간 미정', src: tc }; }
+      if (tc.at > now - 3 * 3600e3) return { ...d, at: tc.at, timeText: tc.kind === 'soon' ? '곧 켜요 (' + where + ')' : `${hm(tc.at)} (${where})`, src: tc };
+      continue;
+    }
+    if (d.off) continue;
     const useNotice = d.date === today && tn;
     const t = (useNotice && parseHour(tn.title)) || parseHour(d.time) || parseHour(s.defaultTime) || { h: 17, m: 0 };
     const at = Date.parse(`${d.date}T00:00:00+09:00`) + (t.h * 60 + t.m) * 6e4;
@@ -366,16 +385,17 @@ function renderStatus(g, now) {
   const todayDay = (g.schedule?.current?.days || []).find((d) => d.date === today);
   if (n) {
     const isToday = n.date === today; const diff = Math.round((n.at - now) / 6e4);
-    const big = isToday ? (diff > 0 ? '오늘 방송 있어요' : '곧 켜져요') : todayDay?.off ? '오늘은 휴방이에요' : doneToday(g, now) ? '오늘 방송은 끝났어요' : '지금은 쉬는 중';
+    const tcOff = g.todayCall?.kind === 'off' && kDate(g.todayCall.postedAt) === today;
+    const big = isToday && n.shaky ? '오늘 방송 시간이 바뀔 수 있어요' : isToday ? (diff > 0 ? '오늘 방송 있어요' : diff > -45 ? '곧 켜져요' : '방송이 조금 늦어지고 있어요') : (todayDay?.off || tcOff) ? '오늘은 휴방이에요' : doneToday(g, now) ? '오늘 방송은 끝났어요' : '지금은 쉬는 중';
     const dd = Math.round((Date.parse(n.date + 'T00:00:00Z') - Date.parse(today + 'T00:00:00Z')) / 864e5);
     $('status').innerHTML = `<div class="st">
       <div class="st-k">${big}${isToday ? '' : ', 다음 방송은'}</div>
-      <div class="st-t">${isToday ? '' : `${kp(n.at).mo}.${kp(n.at).d} (${n.dow}) `}${esc(n.title)}${n.tags.map((t) => ` <span class="chip">${t}</span>`).join('')}</div>
-      ${last}</div>`;
+      <div class="st-t">${isToday ? '' : `${kp(n.at).mo}.${kp(n.at).d} (${n.dow}) `}${esc(n.title)}${n.tags.filter((t) => !n.title.includes(t)).map((t) => ` <span class="chip">${t}</span>`).join('')}</div>
+      ${isToday && n.shaky ? `<a class="muted lastl shk" href="${art(n.src.id)}" target="_top">📢 하구 공지 · ${esc(n.src.title)} (${hm(n.src.postedAt)}) 확인해 주세요</a>` : last}</div>`;
     renderCD(g, now, { n, last: L.closedAt, isToday, diff, dd });
   } else {
     $('status').innerHTML = `<div class="st">
-      <div class="st-k">지금은 쉬는 중</div>
+      <div class="st-k">${g.todayCall?.kind === 'off' && kDate(g.todayCall.postedAt) === today ? '오늘은 휴방이에요' : '지금은 쉬는 중'}</div>
       <a class="st-t" href="${SCHED_BOARD}" target="_top">다음 일정은 아직 안 나왔어요</a>
       ${last}</div>`;
     renderCD(g, now, {});
@@ -393,26 +413,14 @@ function renderUpnext(g, now) {
 }
 
 // ---------- 카운트다운 시안 (A 캘린더 / B 게이지 / C 조랭이) ----------
-let CDS = new URLSearchParams(location.search).get('cd') || 'A';
 function renderCD(g, now, o) {
   const el = $('cd'); const n = o.n; const p = n ? n.date.split('-').map(Number) : null;
   const DOWF = { 월: '월요일', 화: '화요일', 수: '수요일', 목: '목요일', 금: '금요일', 토: '토요일', 일: '일요일' };
   const left = n && o.isToday ? (o.diff > 0 ? `${Math.floor(o.diff / 60)}시간 ${o.diff % 60}분 전` : '곧 시작') : n ? `D-${o.dd}` : '';
   const soon = !n || !o.isToday ? left : o.diff <= 0 ? '곧 시작' : o.diff < 60 ? `${o.diff}분 뒤` : `${Math.floor(o.diff / 60)}시간 뒤`;
-  if (CDS === 'A') {
-    const big = `<div class="pg">${o.live || o.isToday ? `<b class="s">${kp((o.live && (liveStart(g) || g.live.closedAt)) || now).d}</b>` : !n ? '<b>?</b>' : `<b>${p[2]}</b>`}</div>`;
-    const tx = o.live ? '<strong>치지직 보러가기</strong>' : !n ? '<strong>미정</strong>' : `<strong>${soon}</strong>${o.isToday ? '' : `${DOWF[n.dow]} `}${esc(n.timeText)}`;
-    el.innerHTML = o.live ? `<a class="cdA go" href="https://chzzk.naver.com/live/${CHZZK}" target="_blank" rel="noopener"><div class="cal">${big}</div><div class="tx">${tx}</div></a>` : `<div class="cdA"><div class="cal">${big}</div><div class="tx">${tx}</div></div>`;
-  } else if (CDS === 'C') {
-    const msg = o.live ? '지금 <b>방송 중!</b><br>얼른 와~' : !n ? '다음 일정<br>기다리는 중...' : o.isToday ? `오늘 <b>${esc(n.timeText)}</b>에 만나!` : `<b>${DOWF[n.dow]}</b>에 만나!<br><span class="chip">${left}</span>`;
-    el.innerHTML = `<div class="cdC"><img src="assets/crop-mascot.png" alt="조랭이"><div class="bb">${msg}</div></div>`;
-  } else {
-    let pct = 0, lab = 'Next stream...', right = left || '--';
-    if (o.live) { pct = 100; lab = 'Streaming...'; right = 'LIVE'; }
-    else if (n) { const from = o.last && o.last < n.at ? o.last : n.at - 7 * 864e5; pct = Math.max(3, Math.min(100, ((now - from) / (n.at - from)) * 100)); }
-    const sm = o.live ? '지금 치지직에서 방송 중' : n ? `${p[1]}/${p[2]}(${n.dow}) ${esc(n.timeText)}` : '일정표를 기다리는 중';
-    el.innerHTML = `<div class="cdB ${o.live ? 'live' : ''}"><div class="row"><span>${lab}</span><b>${right}</b></div><div class="gb"><i style="width:calc(${Math.floor(pct / 8.33) * 8.33}% - 4px)"></i></div><div class="sm">${sm}</div></div>`;
-  }
+  const big = `<div class="pg">${o.live || o.isToday ? `<b class="s">${kp((o.live && (liveStart(g) || g.live.closedAt)) || now).d}</b>` : !n ? '<b>?</b>' : `<b>${p[2]}</b>`}</div>`;
+  const tx = o.live ? '<strong>치지직 보러가기</strong>' : !n ? '<strong>미정</strong>' : n.shaky && o.isToday ? '<strong>시간 미정</strong>공지 확인' : `<strong>${soon}</strong>${o.isToday ? '' : `${DOWF[n.dow]} `}${esc(n.timeText)}`;
+  el.innerHTML = o.live ? `<a class="cdA go" href="https://chzzk.naver.com/live/${CHZZK}" target="_blank" rel="noopener"><div class="cal">${big}</div><div class="tx">${tx}</div></a>` : `<div class="cdA"><div class="cal">${big}</div><div class="tx">${tx}</div></div>`;
 }
 
 function renderSchedule(g, now) {
@@ -420,7 +428,7 @@ function renderSchedule(g, now) {
   const s = S.current || S.latest;
   if (!s) { $('sched').innerHTML = `<div class="wait">일정표를 불러오지 못했어요. <a href="${SCHED_BOARD}" target="_top"><u>일정표 게시판 바로가기</u></a></div>`; return; }
   const p = (d) => { const [, m, dd] = d.split('-'); return `${+m}.${+dd}`; };
-  SUBS[1] = `${p(s.start)} ~ ${p(s.end)}`;
+  SUBS[IDX('일정')] = `${p(s.start)} ~ ${p(s.end)}`;
   const log = g.streamLog || {};
   const liveDay = g.live?.on ? kDate(liveStart(g) || now) : null; // 자정을 넘겨도 방송 시작한 날 칸에 LIVE
   const rows = s.days.map((d) => {
@@ -436,11 +444,11 @@ function renderSchedule(g, now) {
       <div class="ti" title="${esc(d.title)}">${esc(d.title)}${!d.off && d.time ? `<small class="muted">${esc(d.time)}</small>` : ''}</div>
       <div class="r">${r}</div></div>`;
   }).join('');
-  const wait = !S.current ? `<div class="wait">이번 주 일정표가 아직 안 올라왔어요. 지난주 일정을 보여드릴게요!</div>` : '';
+  const wait = ''; const waitNote = !S.current ? '이번 주 일정표가 아직 안 올라왔어요. 지난주 일정을 보여드릴게요!' : '';
   $('memo').innerHTML = s.notes?.length ? `<div class="memo"><b>하구의 한마디</b> · ${esc(s.notes.join(' '))}</div>` : '';
   $('sched').classList.remove('compact');
   requestAnimationFrame(() => { const sl = $('sched').parentElement; if (sl.scrollHeight > sl.clientHeight + 1) $('sched').classList.add('compact'); });
-  $('sched').innerHTML = `${wait}${rows}<div class="foot"><span class="muted">방송시간 ${esc(s.defaultTime || '오후 5시 언저리')} · 방송 일정표를 기반으로 작성됩니다</span><a class="btn" href="${art(s.articleId)}" target="_top">공지 보기</a></div>`;
+  $('sched').innerHTML = `${wait}${rows}<div class="foot"><span class="muted">${waitNote ? `<b style="color:#b5501f">${waitNote}</b>` : `방송시간 ${esc(s.defaultTime || '오후 5시 언저리')} · 방송 일정표를 기반으로 작성됩니다`}</span><span class="fbtn">${S.pretty && s === (S.current || S.latest) ? `<a class="btn" href="${art(S.pretty.id)}" target="_top" title="${esc(S.pretty.writer || '')}님이 만든 이번 주 일정표">일정표 이미지</a>` : ''}<a class="btn blue" href="${art(s.articleId)}" target="_top">공지 보기</a></span></div>`;
 }
 
 function renderYoutube(g) {
@@ -451,6 +459,32 @@ function renderYoutube(g) {
     <div class="ylist">${v.slice(1, 4).map((x) => `<a href="https://www.youtube.com/watch?v=${x.id}" target="_blank" rel="noopener"><div class="th">${img(`https://i.ytimg.com/vi/${x.id}/mqdefault.jpg`, x.title)}</div><p>${esc(x.title)}</p></a>`).join('')}
     <a class="btn" href="${YT_CH}" target="_blank" rel="noopener" style="align-self:flex-start">채널 가기</a></div>`;
   $('screen').querySelector('.play').onclick = () => { const s = $('screen'); hold = true; s.innerHTML = `<iframe src="https://www.youtube.com/embed/${s.dataset.id}?autoplay=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="추천영상"></iframe>`; };
+}
+
+function renderGoods(g, now) {
+  const i = IDX('굿즈'), x = g.goods, sl = SLIDES[i];
+  if (!x) { if (!sl.dataset.off) { sl.dataset.off = '1'; $('goods').innerHTML = ''; go(cur === i ? i + 1 : cur); } return; }
+  const wasOff = !!sl.dataset.off; delete sl.dataset.off; if (wasOff) go(cur);
+  const today = kDate(now);
+  const day = (d) => Math.round((Date.parse(d + 'T00:00:00Z') - Date.parse(today + 'T00:00:00Z')) / 864e5);
+  const p = (d) => { const [, m, dd] = d.split('-'); return `${+m}.${+dd}`; };
+  const before = x.start && today < x.start;
+  const left = x.end ? day(x.end) : null;
+  const badge = before ? `D-${day(x.start)}` : left === 0 ? '오늘' : left != null ? `D-${left}` : '판매';
+  const head = before ? '판매 예정' : left === 0 ? '오늘 마감!' : '판매 중';
+  const sub = before ? `${p(x.start)}부터 판매` : left != null ? (left === 0 ? '오늘까지 주문 가능' : `마감까지 ${left}일`) : '';
+  const range = x.start && x.end ? `${p(x.start)} ~ ${p(x.end)}` : '';
+  SUBS[i] = range;
+  const title = x.title.replace(/^[^가-힣A-Za-z0-9]+|[^가-힣A-Za-z0-9)!]+$/g, '').replace(/\s*(판매\s*)?(안내|공지)$/, '');
+  const poster = x.poster ? `<a class="poster" href="${esc(x.shop || art(x.id))}" target="_blank" rel="noopener">${img(x.poster + '?type=w300', title)}</a>` : '';
+  $('goods').style.gridTemplateColumns = poster ? '' : '1fr';
+  $('goods').innerHTML = `${poster}<div class="info">
+    <div class="gt">${esc(title)}</div>
+    <div class="per"><div class="cal"><div class="pg"><b>${badge}</b></div></div><div class="tx"><strong>${head}</strong>${[range, sub].filter(Boolean).join(' · ')}</div></div>
+    ${x.perk ? `<div class="perk"><b>특전</b>${esc(x.perk)}</div>` : ''}
+    ${x.note ? `<div class="note">${esc(x.note)}</div>` : ''}
+    <div class="btns">${x.shop ? `<a class="btn" href="${esc(x.shop)}" target="_blank" rel="noopener">구매하러 가기</a>` : ''}<a class="btn blue" href="${art(x.id)}" target="_top">공지 보기</a></div>
+  </div>`;
 }
 
 function renderNews(g, now) {
@@ -469,16 +503,19 @@ $('mascot').onclick = () => { const k = 'joraeng-pets'; const n = (+localStorage
 
 
 // ---------- 자동으로 넘어가는 상황판 ----------
-const SUBS = ['', '', '', ''];
 const SLIDES = [...document.querySelectorAll('.slide')];
+const IDX = (tab) => SLIDES.findIndex((s) => s.dataset.tab === tab);
+const SUBS = SLIDES.map(() => '');
 const DUR = 8000;
 let cur = 0, elapsed = 0, last = performance.now(), hover = false, hold = false;
 $('tabs').innerHTML = SLIDES.map((s, i) => `<button data-i="${i}">${s.dataset.tab}</button>`).join('');
 $('tabs').onclick = (e) => { const b = e.target.closest('button'); if (b) { hold = false; go(+b.dataset.i); } };
 function go(i) {
-  cur = (i + SLIDES.length) % SLIDES.length; elapsed = 0;
+  let k = (i + SLIDES.length) % SLIDES.length;
+  for (let n = 0; n < SLIDES.length && SLIDES[k].dataset.off; n++) k = (k + 1) % SLIDES.length; // 꺼진 탭(판매 끝난 굿즈 등) 건너뜀
+  cur = k; elapsed = 0;
   $('track').style.transform = `translateX(${-cur * 100}%)`;
-  $('tabs').querySelectorAll('button').forEach((b, k) => b.classList.toggle('on', k === cur));
+  $('tabs').querySelectorAll('button').forEach((b, k) => { b.classList.toggle('on', k === cur); b.style.display = SLIDES[k].dataset.off ? 'none' : ''; });
   $('slide-title').textContent = SLIDES[cur].dataset.title;
   $('slide-sub').textContent = SUBS[cur] || '';
 }
@@ -506,15 +543,67 @@ window.addEventListener('blur', () => (hover = false));
 go(0);
 
 
+function updateStripLink(g) {
+  const a = document.querySelector('#strip a[title="일정표"]'); if (!a) return;
+  const p = g.schedule?.pretty;
+  a.href = p ? art(p.id) : SCHED_BOARD; // 이번 주 예쁜 일정표가 있으면 그 글로
+}
+// ---------- 상황 시험 (미리보기 패널) ----------
+// 실제 데이터(스냅샷)를 바탕으로 상황만 바꿔서 그려 봄. 실제 사이트 데이터에는 영향 없음.
+const SCN = (() => {
+  const C = (x) => JSON.parse(JSON.stringify(x));
+  const next = (d, k = 1) => new Date(Date.parse(d + 'T00:00:00Z') + k * 864e5).toISOString().slice(0, 10);
+  const at = (d, hm) => Date.parse(`${d}T${hm}:00+09:00`);
+  const week = () => G?.schedule?.current?.days || [];
+  // 시험할 날: 다음 날도 이번 주 안에 있는 방송 날 (자정 넘김 시험용)
+  const D = () => (week().find((d) => !d.off && week().some((x) => x.date === next(d.date))) || week().find((d) => !d.off) || { date: G.today }).date;
+  const OFFD = () => week().find((d) => d.off)?.date;
+  // 그날 이후 방송 기록을 지움 (실제 데이터에 남은 '이미 방송함' 기록 때문에 시험이 꼬이지 않게)
+  const upto = (g, d) => { const t0 = at(d, '00:00'); g.streamLog = Object.fromEntries(Object.entries(g.streamLog || {}).filter(([k]) => k < d)); g.vods = (g.vods || []).filter((v) => v.publishedAt - v.duration * 1000 < t0 && v.publishedAt < Date.parse(next(d) + 'T00:00:00+09:00') - 0 && kDate(v.publishedAt - v.duration * 1000) < d); return g; };
+  const quiet = (g, d) => { upto(g, d); const v = (g.vods || [])[0]; const lk = Object.keys(g.streamLog || {}).sort().pop(); const lg = lk && g.streamLog[lk];
+    g.live = v ? { ...g.live, on: false, title: v.title, openedAt: v.publishedAt - v.duration * 1000, closedAt: v.publishedAt }
+      : lg ? { ...g.live, on: false, title: lg.title, openedAt: at(lk, '18:00'), closedAt: at(lk, '18:00') + lg.hours * 3600e3 }
+      : { ...g.live, on: false, title: '지난 방송', openedAt: at(next(d, -1), '18:00'), closedAt: at(next(d, -1), '23:50') };
+    return g; }; // 마지막 방송 뒤 꺼진 상태
+  const call = (g, d, o) => { g.todayCall = { id: 1, board: '공지', postedAt: at(d, '16:50'), ...o }; return g; };
+  const LONG = '마크 하코런 켠왕 진짜 진짜 진짜 마지막 도전 (오늘 못 깨면 내일 또 함) + 굿즈 판매 안내 같이 봄';
+  const NOTES = ['일정은 상황에 따라 변동이 있을 수도 있습니다! 최대한 일정을 지켜보도록 할게용~!', '26년의 마지막 달인 12월도 잘 부탁드려요 항상 감사해용~', '그리고 이번 주는 굿즈 판매 공지도 꼭 확인 부탁드립니다 수령 방법이 바뀌었어요', '다음 주 일정은 일요일 밤에 올라갈 예정입니다 늦어지면 카페 공지 확인해 주세요잉'];
+  const list = [
+    ['기본', 'real', '실제 데이터 (지금 그대로)', null, null],
+    ['방송 전', 'b_sched', '하구 공지 없음 → 일정표 시간', '방송', (g) => { const d = D(); quiet(g, d); g.todayCall = null; return { g, now: at(d, '14:00') }; }],
+    ['방송 전', 'b_notice', '공지사항 "오늘 방송 6시"', '방송', (g) => { const d = D(); quiet(g, d); call(g, d, { kind: 'time', at: at(d, '18:00'), title: '오늘 방송은 6시~~!' }); return { g, now: at(d, '16:55') }; }],
+    ['방송 전', 'b_diary', '일기장 "오늘방송더 6시"', '방송', (g) => { const d = D(); quiet(g, d); call(g, d, { kind: 'time', at: at(d, '18:00'), title: '오늘방송더 6시입이걋', board: '일기장' }); return { g, now: at(d, '16:55') }; }],
+    ['방송 전', 'b_soon', '"곧 킬게용"', '방송', (g) => { const d = D(); quiet(g, d); call(g, d, { kind: 'soon', at: at(d, '18:12'), postedAt: at(d, '18:02'), title: '곧 방송킬게용 ㅇㅅㅇ' }); return { g, now: at(d, '18:04') }; }],
+    ['방송 전', 'b_delay', '"한시간만 미뤄두 될까용"', '방송', (g) => { const d = D(); quiet(g, d); call(g, d, { kind: 'time', at: at(d, '19:00'), postedAt: at(d, '17:56'), title: '방송시간 한시간만 미뤄두 될까용 ㅠㅠ…' }); return { g, now: at(d, '18:00') }; }],
+    ['방송 전', 'b_late', '공지 없이 1시간째 안 켜짐', '방송', (g) => { const d = D(); quiet(g, d); call(g, d, { kind: 'time', at: at(d, '18:00'), title: '오늘 방송은 6시~~!' }); return { g, now: at(d, '19:05') }; }],
+    ['사정 생김', 's_shaky', '긴급공지 (시간 미정)', '방송', (g) => { const d = D(); quiet(g, d); call(g, d, { kind: 'shaky', prevAt: at(d, '18:00'), postedAt: at(d, '17:54'), title: '긴급공지' }); return { g, now: at(d, '18:30') }; }],
+    ['사정 생김', 's_off', '"오늘은 쉬어가도록 할게요"', '방송', (g) => { const d = D(); quiet(g, d); call(g, d, { kind: 'off', postedAt: at(d, '12:00'), title: '오늘 방송은 좀 쉬어가도록 할게요' }); return { g, now: at(d, '15:00') }; }],
+    ['사정 생김', 's_guer', '휴방날 게릴라 예고 (일기장 9시)', '방송', (g) => { const d = OFFD() || D(); quiet(g, d); g.schedule.current.days = g.schedule.current.days.map((x) => (x.date === d ? { ...x, off: true, title: '휴방', tags: [] } : x)); call(g, d, { kind: 'time', at: at(d, '21:00'), postedAt: at(d, '19:00'), title: '심심해서 9시에 게릴라 킬게용', board: '일기장' }); return { g, now: at(d, '19:10') }; }],
+    ['방송 중·후', 'l_live', '방송 중', '방송', (g) => { const d = D(); upto(g, d); g.live = { ...g.live, on: true, openedAt: at(d, '18:08'), title: '마크 하코런 (구쮸 팔아요)', category: '마인크래프트' }; return { g, now: at(d, '19:31') }; }],
+    ['방송 중·후', 'l_mid', '자정 넘긴 방송 중 (새벽 2:40)', '방송', (g) => { const d = D(); upto(g, d); g.live = { ...g.live, on: true, openedAt: at(d, '18:03'), title: '촉각슈트 마크 하코런(구쮸 팔아요)', category: '마인크래프트' }; return { g, now: at(next(d), '02:40') }; }],
+    ['방송 중·후', 'l_justoff', '방금 꺼짐 (끊긴 건지 모름)', '방송', (g) => { const d = D(); upto(g, d); g.live = { ...g.live, on: false, openedAt: at(d, '18:03'), closedAt: at(d, '21:10'), title: '마크 하코런' }; return { g, now: at(d, '21:16') }; }],
+    ['방송 중·후', 'l_done', '오늘 방송 끝남', '방송', (g) => { const d = D(); upto(g, d); g.live = { ...g.live, on: false, openedAt: at(d, '18:03'), closedAt: at(d, '23:40'), title: '마크 하코런' }; return { g, now: at(d, '23:58') }; }],
+    ['방송 중·후', 'l_long', '긴 글 최악 (방송 중+긴 공지·한마디)', '방송', (g) => { const d = D(); upto(g, d); g.live = { ...g.live, on: true, openedAt: at(d, '18:08'), title: LONG, category: 'Minecraft' }; g.notices = [{ id: 1, title: '📢 조하구 Live2D 데뷔 기념 굿즈 판매 안내 (아크릴 스탠드 · 키링 · 포토카드 세트 예약 판매 일정과 수령 방법 정리)', at: at(d, '12:00') }, ...(g.notices || [])]; if (g.schedule.current) g.schedule.current.notes = NOTES; return { g, now: at(d, '19:31') }; }],
+    ['일정', 'd_offday', '일정표상 휴방인 날', '방송', (g) => { const d = OFFD(); if (!d) return { g, now: NOW() }; quiet(g, d); g.todayCall = null; return { g, now: at(d, '15:00') }; }],
+    ['일정', 'd_nosched', '이번 주 일정표 아직 없음', '일정', (g) => { const d = next(G.schedule?.current?.end || G.today); g.schedule = { current: null, upcoming: null, latest: g.schedule.latest || g.schedule.current, pretty: null }; quiet(g, d); g.todayCall = null; return { g, now: at(d, '13:00') }; }],
+    ['일정', 'd_upcoming', '다음 주 일정표 미리 올라옴', '방송', (g) => { const cur = g.schedule.current; if (cur) g.schedule.upcoming = { ...C(cur), articleId: cur.articleId, start: next(cur.start, 7), end: next(cur.end, 7), days: cur.days.map((x) => ({ ...x, date: next(x.date, 7) })) }; const d = cur?.end || G.today; quiet(g, d); g.todayCall = null; return { g, now: at(d, '23:30') }; }],
+    ['일정', 'd_nopretty', '예쁜 일정표 아직 안 올라옴', '일정', (g) => { g.schedule.pretty = null; return { g, now: NOW() }; }],
+    ['굿즈', 'g_on', '판매 중', '굿즈', (g) => ({ g, now: NOW() })],
+    ['굿즈', 'g_before', '판매 시작 전', '굿즈', (g) => { if (g.goods) { const t = kDate(NOW()); g.goods.start = next(t, 3); g.goods.end = next(t, 10); } return { g, now: NOW() }; }],
+    ['굿즈', 'g_last', '오늘 마감', '굿즈', (g) => { if (g.goods) g.goods.end = kDate(NOW()); return { g, now: NOW() }; }],
+    ['굿즈', 'g_none', '판매 끝남 (탭 사라짐)', '방송', (g) => { g.goods = null; return { g, now: NOW() }; }],
+    ['오류', 'e_fail', '데이터를 못 불러옴', '방송', () => ({ g: { updatedAt: new Date().toISOString(), schedule: {}, live: {}, notices: [], hagu: [], fanart: [], youtube: [], diary: [], streamLog: {}, vods: [] }, now: NOW() })],
+  ];
+  return Object.fromEntries(list.map(([group, k, label, tab, make]) => [k, { group, label, tab, make }]));
+})();
 function render() {
   if (!G) return;
   let g = G, now = NOW();
-  if (MODE === 'live') g = { ...G, live: { ...G.live, on: true, openedAt: now - 83 * 6e4, title: '마크 하코런 켠왕 (진짜 진짜 진짜)', category: 'Minecraft' } };
-  if (MODE === 'today') now = Date.parse('2026-12-04T14:20:00+09:00');
-  if (MODE === 'off') { const t = kDate(now); const off = (s) => s && { ...s, days: s.days.map((d) => (d.date === t ? { ...d, off: true, title: '휴방', tags: [] } : d)) }; g = { ...G, live: { ...G.live, on: false }, schedule: { ...G.schedule, current: off(G.schedule?.current), upcoming: off(G.schedule?.upcoming) } }; }
-  if (MODE === 'nosched') { now = Date.parse('2026-12-07T13:00:00+09:00'); g = { ...G, schedule: { current: null, upcoming: null, latest: G.schedule.latest } }; }
-  renderStatus(g, now); renderSchedule(g, now); renderUpnext(g, now); renderNews(g, now);
+  const sc = SCN[MODE];
+  if (sc?.make) ({ g, now } = sc.make(JSON.parse(JSON.stringify(G))));
+  renderStatus(g, now); renderSchedule(g, now); renderUpnext(g, now); renderNews(g, now); renderGoods(g, now); updateStripLink(g);
   SUBS[0] = ''; $('slide-sub').textContent = SUBS[cur] || '';
+  if (sc?.make) $('demo-now').textContent = `시험 시각: ${md(now)} ${hm(now)}`;
 }
 
 async function load() {
@@ -528,7 +617,10 @@ setInterval(render, 20e3);
 setTimeout(() => { const d = G?.diary?.[0]; if (d) say(`<small>하구 일기장 · ${ago(d.at, NOW())}</small>${esc(d.title)}`, 5000); }, 1200);
 if (!isDeployed || new URLSearchParams(location.search).has('preview')) {
   const demo = $('demo'); demo.style.display = 'block';
-  demo.onclick = (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.cd) { CDS = b.dataset.cd; demo.querySelectorAll('button[data-cd]').forEach((x) => x.classList.toggle('on', x === b)); } else { MODE = b.dataset.mode; demo.querySelectorAll('button[data-mode]').forEach((x) => x.classList.toggle('on', x === b)); } render(); };
+  let h = '', grp = '';
+  for (const [k, s] of Object.entries(SCN)) { if (s.group !== grp) { grp = s.group; h += `<i>${grp}</i>`; } h += `<button data-mode="${k}" class="${k === MODE ? 'on' : ''}">${s.label}</button>`; }
+  $('demo-list').innerHTML = h + '<small id="demo-now"></small><small>스냅샷 데이터에 상황만 바꿔 넣은 화면이에요. 실제 사이트에는 영향 없어요.</small>';
+  demo.onclick = (e) => { const b = e.target.closest('button[data-mode]'); if (!b) return; MODE = b.dataset.mode; demo.querySelectorAll('button[data-mode]').forEach((x) => x.classList.toggle('on', x === b)); $('demo-now').textContent = ''; render(); const s = SCN[MODE]; if (s?.tab && IDX(s.tab) >= 0 && !SLIDES[IDX(s.tab)].dataset.off) { hold = true; go(IDX(s.tab)); } else hold = false; };
 }
 </script>
 </body>
