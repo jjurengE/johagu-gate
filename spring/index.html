@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>조어게인 대문</title>
+<!-- 하위 주소(예: /spring)로 열렸는데 끝에 /가 없으면 붙인다. 그래야 옆에 있는 파일(gate.css, assets/…)을 제대로 찾는다 -->
+<script>if (!/\/$|\.html?$/.test(location.pathname)) location.replace(location.pathname + '/' + location.search + location.hash);</script>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<!-- 글꼴: Bagel Fat One, Pretendard. 둘 다 SIL OFL 1.1이고 파일은 고치지 않고 불러만 온다. 자세한 것은 LICENSES.md -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<link rel="stylesheet" href="gate.css">
+<!-- 방문 수 집계 (Vercel Web Analytics). Vercel에 올린 주소에서만 동작한다 -->
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div id="fit">
+<div class="gate" id="gate" data-scene="rest" data-sky="day">
+
+  <!-- 하늘: 달에서 올려다본 봄 하늘과 지구 -->
+  <div class="sky">
+    <div class="stars" id="stars"></div>
+    <div class="glow"></div>
+    <svg class="earth" viewBox="0 0 400 400" aria-hidden="true">
+      <defs>
+        <radialGradient id="eg" cx="32%" cy="26%" r="86%"><stop offset="0" stop-color="#f3fbff"/><stop offset=".36" stop-color="#bfe2fd"/><stop offset=".76" stop-color="#82bdf5"/><stop offset="1" stop-color="#63a6ee"/></radialGradient>
+        <clipPath id="ec"><circle cx="200" cy="200" r="190"/></clipPath>
+        <filter id="eb" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5"/></filter>
+        <filter id="eh" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="10"/></filter>
+      </defs>
+      <circle cx="200" cy="200" r="195" fill="#fff" opacity=".6" filter="url(#eh)"/>
+      <circle cx="200" cy="200" r="190" fill="url(#eg)"/>
+      <g clip-path="url(#ec)">
+        <path d="M66 100c26-32 80-42 112-20 22 16 10 42-16 48-22 6-26 30-52 32-34 2-64-30-44-60z" fill="#effaff" opacity=".5"/>
+        <path d="M246 44c30-10 68 2 82 26 10 18-6 36-30 34-22-2-30 12-48 4-20-10-26-52-4-64z" fill="#effaff" opacity=".45"/>
+        <path d="M306 186c26-8 56 6 62 30 6 26-14 50-42 50-30 0-48-26-40-52 4-12 10-24 20-28z" fill="#effaff" opacity=".4"/>
+        <path d="M30 226c18-12 46-8 54 10 8 20-8 40-30 40-24 0-38-34-24-50z" fill="#effaff" opacity=".4"/>
+        <g filter="url(#eb)" fill="#fff" opacity=".88">
+          <ellipse cx="150" cy="46" rx="118" ry="9" transform="rotate(-10 150 46)"/>
+          <ellipse cx="318" cy="112" rx="84" ry="8" transform="rotate(-12 318 112)"/>
+          <ellipse cx="52" cy="170" rx="66" ry="8" transform="rotate(-14 52 170)"/>
+          <ellipse cx="340" cy="262" rx="76" ry="9" transform="rotate(-8 340 262)"/>
+          <ellipse cx="92" cy="318" rx="88" ry="9" transform="rotate(-10 92 318)"/>
+        </g>
+        <circle cx="150" cy="140" r="272" fill="none" stroke="#3f7fe0" stroke-width="112" opacity=".18"/>
+      </g>
+      <circle cx="200" cy="200" r="190" fill="none" stroke="#fff" stroke-width="2.5" opacity=".9"/>
+    </svg>
+  </div>
+  <div class="ground"></div>
+  <svg class="cap bough" id="bough" viewBox="0 0 170 84" aria-hidden="true"></svg>
+
+  <!-- 꽃 핀 달 언덕과 거기 모여 사는 조랭이들. 언덕 빛깔은 gate.css가 시간대에 맞춰 칠한다 -->
+  <svg class="hill back" viewBox="0 0 834 140" preserveAspectRatio="none" aria-hidden="true"><path class="land" d="M0 40C80 18 180 14 270 30s170 30 270 8S720 6 834 22V140H0z"/></svg>
+  <svg class="hill mid" viewBox="0 0 834 140" preserveAspectRatio="none" aria-hidden="true"><path class="land" d="M0 54c120-14 220-6 330 6s190 18 290-10S780 30 834 40V140H0z"/>
+    <g fill="#fff" opacity=".85"><circle cx="38" cy="66" r="2"/><circle cx="92" cy="58" r="1.600"/><circle cx="150" cy="62" r="2.200"/><circle cx="236" cy="70" r="1.800"/><circle cx="452" cy="84" r="2"/><circle cx="508" cy="88" r="1.600"/><circle cx="566" cy="78" r="2.200"/><circle cx="668" cy="56" r="1.800"/><circle cx="742" cy="50" r="2"/><circle cx="806" cy="54" r="1.600"/></g>
+    <g fill="#ffc6d9"><circle cx="64" cy="72" r="2"/><circle cx="196" cy="60" r="1.800"/><circle cx="480" cy="92" r="2"/><circle cx="612" cy="70" r="1.800"/><circle cx="710" cy="62" r="2.200"/><circle cx="780" cy="58" r="1.800"/></g>
+  </svg>
+  <div class="minis" id="minis" aria-hidden="true"></div>
+
+  <button class="haku" id="haku" type="button" aria-label="조하구. 누르면 일기장 최신 글 제목이 나와요" title="하구 일기장 엿보기"><img id="haku-img" src="assets/haku.png" width="408" height="533" alt="조하구"></button>
+
+  <svg class="hill front" viewBox="0 0 834 140" preserveAspectRatio="none" aria-hidden="true">
+    <!-- 맨 앞 풀밭. 아래로 내려가며 땅 빛깔(gate.css의 --ground-a)로 이어진다. 들꽃과 풀포기는 gate.js가 심는다 -->
+    <defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop class="ha" offset=".35"/><stop class="hb" offset="1"/></linearGradient></defs>
+    <path d="M0 80c100-10 240-8 400 4s200 24 300 4 100-18 134-14V140H0z" fill="url(#hg)"/>
+    <path d="M0 80c100-10 240-8 400 4s200 24 300 4 100-18 134-14" fill="none" stroke="#e4f8da" stroke-width="3" stroke-linecap="round" opacity=".9"/>
+    <g id="meadow"></g>
+  </svg>
+  <div class="fall" id="fall" aria-hidden="true"></div>
+
+  <svg class="flag" viewBox="0 0 60 80" aria-hidden="true">
+    <path d="M11 7v69" stroke="#24408f" stroke-width="6" stroke-linecap="round"/>
+    <path d="M11 7v69" stroke="#a5d2f8" stroke-width="2.600" stroke-linecap="round"/>
+    <path d="M14.500 9h40.500l-9 13 9 13H14.500z" fill="#fff" stroke="#24408f" stroke-width="2.200" stroke-linejoin="round"/>
+    <path d="M27 14.200a8.200 8.200 0 1 0 6.600 13.100 6.600 6.600 0 0 1-6.600-13.100z" fill="#4f95ea"/>
+    <path d="M38.900 26.600l-3.600-3.300c-1.500-1.400-.5-3.800 1.500-3.800.9 0 1.700.5 2.100 1.200.4-.7 1.200-1.200 2.100-1.200 2 0 3 2.400 1.500 3.800z" fill="#ff9cc4"/>
+  </svg>
+
+  <!-- 머리줄 -->
+  <a class="brand" id="brand" href="https://cafe.naver.com/johagu" target="_top" aria-label="조하구 팬카페 조어게인"><small>조하구 팬카페</small><b>조어게인</b></a>
+  <nav class="links" id="links" aria-label="바로가기"></nav>
+
+  <div class="bubble" id="bubble" role="status" aria-live="polite"></div>
+
+  <!-- 방송 상태 -->
+  <section class="card" id="card" aria-label="방송 상태">
+    <a class="onair" id="onair" target="_blank" rel="noopener" title="치지직 방송 보러 가기"><b></b><span id="onair-t">OFF AIR</span></a>
+    <div id="status" style="display:contents"></div>
+  </section>
+  <div class="jr main" id="mascot" data-face="normal" aria-hidden="true"></div>
+  <a class="event" id="event" hidden></a>
+
+  <!-- 넘겨 보는 칸 -->
+  <nav class="tabs" id="tabs" aria-label="대문 쪽 고르기"></nav>
+  <button class="nav prev" id="prev" type="button" aria-label="앞쪽"><svg viewBox="0 0 16 16"><path d="M10.5 2.5 5 8l5.5 5.5"/></svg></button>
+  <button class="nav next" id="next" type="button" aria-label="다음 쪽"><svg viewBox="0 0 16 16"><path d="M5.5 2.5 11 8l-5.5 5.5"/></svg></button>
+  <div class="pcap" id="pcap" aria-hidden="true"></div>
+  <section class="panel" id="panel">
+    <div class="track" id="track">
+      <div class="page" data-tab="오늘">
+        <header class="ph"><h2>오늘</h2><span class="ps" id="today-date"></span></header>
+        <div id="tnote" style="display:contents"></div>
+        <div class="box memo" id="memo"></div>
+        <div class="t-mid" id="tmid"><div class="box upn" id="upnext"></div><div id="lastv" style="display:contents"></div></div>
+      </div>
+      <div class="page" data-tab="이번 주">
+        <header class="ph"><h2>이번 주 일정</h2><span class="ps" id="week-range"></span><span class="grow"></span><span id="week-btn"></span></header>
+        <div id="week-wait" style="display:contents"></div>
+        <ol class="week" id="week"></ol>
+        <p class="week-foot" id="week-foot"></p>
+      </div>
+      <div class="page" data-tab="달력">
+        <header class="ph"><h2>방송한 날</h2><span class="ps" id="cal-sum"></span><span class="grow"></span>
+          <div class="calnav"><button id="cal-prev" type="button" aria-label="이전 달"><svg viewBox="0 0 16 16"><path d="M10.5 2.5 5 8l5.5 5.5"/></svg></button><b id="cal-month"></b><button id="cal-next" type="button" aria-label="다음 달"><svg viewBox="0 0 16 16"><path d="M5.5 2.5 11 8l-5.5 5.5"/></svg></button></div></header>
+        <div class="calhead"><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span><span>일</span></div>
+        <div class="cal" id="cal"></div>
+        <div class="box calinfo" id="cal-info"></div>
+      </div>
+      <div class="page" data-tab="영상">
+        <header class="ph"><h2>추천영상</h2><span class="grow"></span><a class="btn soft" id="yt-ch" target="_blank" rel="noopener">채널 가기</a></header>
+        <div id="yt" style="display:contents"></div>
+      </div>
+      <div class="page" data-tab="하구 글">
+        <header class="ph"><h2>하구 글</h2></header>
+        <ul class="posts" id="posts"></ul>
+      </div>
+      <div class="page" data-tab="팬아트">
+        <header class="ph"><h2>팬아트</h2><span class="ps">조랭이들이 그린 하구</span></header>
+        <div class="fan" id="fan"></div>
+      </div>
+      <!-- 굿즈: 판매 기간에만 생기는 쪽 (gate.js가 켜고 끈다) -->
+      <div class="page" data-tab="굿즈" data-off="1">
+        <header class="ph"><h2>굿즈</h2><span class="ps" id="goods-range"></span></header>
+        <div class="goods" id="goods"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot"><span id="stamp"></span></footer>
+</div>
+</div>
+
+<div id="demo" hidden></div>
+
+<script src="sample-data.js"></script>
+<script src="gate.js"></script>
+</body>
+</html>
