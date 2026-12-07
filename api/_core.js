@@ -74,6 +74,17 @@ export function parseSchedule(subject, body, writeTs) {
     notes.push(line); open = 0;
   }
   const timeRe = /(오전|오후|저녁|낮|밤|새벽)\s*(\d{1,2})\s*시(?:\s*(\d{1,2})\s*분)?/;
+  // 일정 한 줄에 적힌 시각 가운데 방송 시각으로 볼 수 있는 것만 고른다. 아니면 그날은 기본 방송 시간을 쓴다.
+  //   방송 시각: "저녁 7시 ReStory"(줄 맨 앞), "(낮 1시 언저리) 언저리에 켜서 ..."(맨 앞 괄호), "타로 보기 (w.조바득) - 오후 1시"(시각만 따로 적음)
+  //   아님:     "마크 서버 참가(오후 8시 오픈~)" -> 서버가 열리는 시각이지 방송을 켜는 시각이 아니다
+  const streamTime = (raw) => {
+    const m = raw.match(timeRe); if (!m) return null;
+    const head = raw.slice(0, m.index).replace(/[\s(（[\-:~]+$/, '');              // 시각 앞에 다른 글이 있는가
+    const tail = raw.slice(m.index + m[0].length).match(/^[^)）\]]*/)[0].trim();   // 시각 바로 뒤, 괄호가 닫히기 전까지
+    if (/^(에\s*)?(오픈|open|마감|종료|까지|집합)/i.test(tail)) return null;         // 다른 것이 열리거나 끝나는 시각
+    if (!head) return m[0];                                                        // 줄 맨 앞에 적은 시각
+    return !tail || /^(언저리|쯤|경|부터|이후|~|예정|시작|방송|뱅온|에\s*(켜|킴|켬|킬|시작|방송|만나))/.test(tail) ? m[0] : null;
+  };
   return {
     start: new Date(start).toISOString().slice(0, 10),
     end: new Date(start + 6 * 864e5).toISOString().slice(0, 10),
@@ -82,7 +93,7 @@ export function parseSchedule(subject, body, writeTs) {
     days: days.map((d) => {
       const raw = d.text;
       const off = /@휴방@/.test(raw) || /^-?\s*(휴방|휴)(\s|$|-|\()/.test(raw);
-      const t = raw.match(timeRe);
+      const time = streamTime(raw);
       const tags = [];
       if (/\(w\.|w\.\s?[가-힣]|합방/i.test(raw)) tags.push('합방');
       if (/큔앙/.test(raw)) tags.push('큔앙');
@@ -93,7 +104,7 @@ export function parseSchedule(subject, body, writeTs) {
         date: new Date(start + d.dow * 864e5).toISOString().slice(0, 10),
         dow: DAYS[d.dow],
         title: raw.replace(/@휴방@/g, '휴방').replace(/^-\s*/, '').trim(),
-        off, time: t ? t[0] : null, tags,
+        off, time, tags,
       };
     }),
   };
@@ -240,15 +251,17 @@ async function findPrettySchedule(C, wk) {
 // ---------- 전체 수집 ----------
 export async function buildGate() {
   const C = CONFIG;
-  const [channel, live, videos, schedPosts, notices, diary, fanart, ytXml] = await Promise.all([
+  const [channel, live, videos, schedPosts, notices, diary, fanart, ytXml, liveDetail] = await Promise.all([
     safe(getJson(`https://api.chzzk.naver.com/service/v1/channels/${C.chzzkId}`)),
     safe(getJson(`https://api.chzzk.naver.com/polling/v2/channels/${C.chzzkId}/live-status`)),
     safe(getJson(`https://api.chzzk.naver.com/service/v1/channels/${C.chzzkId}/videos?sortType=LATEST&pagingType=PAGE&page=0&size=50`)),
-    safe(board(C.menus.schedule, 4)),
-    safe(board(C.menus.notice, 30)),
+    safe(board(C.menus.schedule, 16)),   // 달력에 그날 한 것을 적으려고 지난 일정표까지(넉 달쯤) 읽는다
+    safe(board(C.menus.notice, 30)),   // 오늘 방송 시간과 굿즈 공지를 찾으려고 넉넉히 읽는다
     safe(board(C.menus.diary, 30)),
     safe(board(C.menus.fanart, 24)),
     safe(fetch(`https://www.youtube.com/feeds/videos.xml?channel_id=${C.youtubeId}`).then((r) => (r.ok ? r.text() : null))),
+    // [겨울판 14번 시험] 방송 화면 그림 주소는 live-status에 없어서 live-detail에서 가져온다
+    safe(getJson(`https://api.chzzk.naver.com/service/v3.2/channels/${C.chzzkId}/live-detail`)),
   ]);
 
   const now = Date.now();
@@ -276,6 +289,8 @@ export async function buildGate() {
       on: lv.status === 'OPEN', title: lv.liveTitle, viewers: lv.concurrentUserCount,
       category: lv.liveCategoryValue, tags: lv.tags || [],
       openedAt: chzzkMs(lv.openDate), closedAt: chzzkMs(lv.closeDate),
+      // [겨울판 14번 시험] 방송 중일 때만 값이 있다. 꺼져 있거나 연령 제한 방송이면 null. 주소 안의 {type}은 대문에서 144/270/360/480/720/1080 중 하나로 바꿔 쓴다
+      image: (lv.status === 'OPEN' && liveDetail?.content?.liveImageUrl) || null,
     };
   }
 
@@ -298,19 +313,25 @@ export async function buildGate() {
     upcoming: parsed.find((s) => s.start > today) || null,
     latest: parsed[0] || null,
   };
+  // 날짜별로 일정표에 적혀 있던 내용. 달력이 "그날 한 것"으로 보여 준다.
+  // (치지직 다시보기의 분류는 거의 다 talk이고 챕터도 없어서, 무슨 게임을 했는지는 일정표에서만 알 수 있다)
+  // 같은 날이 두 글에 있으면 나중에 쓴 글이 이긴다. 쉬는 날은 넣지 않는다
+  const dayPlan = {};
+  for (const s of [...parsed].reverse()) for (const d of s.days) { if (d.off || !d.title) delete dayPlan[d.date]; else dayPlan[d.date] = d.title; }
+  out.dayPlan = dayPlan;
   // 이번 주 '예쁜 일정표' (자유 게시판). 첨부 이미지 이름(하구일정표_1130~1206)으로 어느 주인지 맞춤
   const wk = out.schedule.current || out.schedule.latest;
   out.schedule.pretty = wk ? await safe(findPrettySchedule(C, wk)) : null;
-
 
   const art = (a) => ({ id: a.articleId, title: a.subject, writer: a.writerInfo?.nickName, at: a.writeDateTimestamp, comments: a.commentCount, img: a.representImage || null });
   out.notices = (notices || []).slice(0, 3).map(art);
   // 오늘 방송 시간: 공지사항 + 일기장의 하구 글
   const mineP = (list, board) => (list || []).filter((a) => a.writerInfo?.memberKey === C.ownerKey).map((a) => ({ id: a.articleId, title: a.subject, summary: a.summary || '', at: a.writeDateTimestamp, board }));
   out.todayCall = todayCall([...mineP(notices, '공지'), ...mineP(diary, '일기장')], today);
+  // 날짜 꼬리표(굿즈 판매 등)가 이어 줄 공지를 찾는 데 쓴다. 최신 공지 세 개에서 밀려나도 찾을 수 있게 제목만 조금 더 준다
+  out.noticeIndex = (notices || []).slice(0, 10).map((x) => ({ id: x.articleId, title: x.subject }));
   out.diary = (diary || []).filter((a) => a.writerInfo?.memberKey === C.ownerKey).slice(0, 5).map(art);
   out.fanart = (fanart || []).filter((a) => a.representImage && !/^AI\b|AI\)|\bai\b/i.test(a.subject)).slice(0, 11).map(art);
-
   // 굿즈 탭: 판매 중이거나 곧 시작하는 굿즈 공지가 있을 때만
   out.goods = null;
   const gPost = (notices || []).find((a) => a.writerInfo?.memberKey === C.ownerKey && /굿즈/.test(a.subject));
